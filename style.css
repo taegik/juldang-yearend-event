@@ -263,3 +263,21 @@ legend { font-weight: 900; font-size: 16px; margin-bottom: 8px; padding: 0; colo
 .card.light .form-error { color: #b3261e; }
 .card.light .mini { color: #4a4d68; }
 @media (min-width: 700px) { .aff-list li { grid-template-columns: 15em 1fr 6.4em; } }
+
+
+/* ---------- Winning Rules ---------- */
+.cta-rule { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1.25; }
+.cta-rule small { font-size: 12.5px; font-weight: 800; opacity: .78; }
+.cta-rule span { font-size: 18px; }
+.rule-tag { display: inline-block; vertical-align: 1px; margin-right: 6px; padding: 1px 8px; border-radius: 999px; background: var(--coral); color: #fff; font-size: 11.5px; font-weight: 900; letter-spacing: .02em; font-style: normal; }
+.rule-tag.t-link { background: #2f63d9; }
+.rule-tag.t-respect { background: #168a63; }
+.rule-line { display: block; margin: 8px 0 0; font-size: 13.5px; color: #3a4466; }
+.card.light .rule-line, .form .rule-line { color: #3a4466; }
+.sub .rule-tag { font-size: 11.5px; }
+.rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.rules li { background: var(--navy2); border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.rules li b { display: inline; font-size: 15.5px; }
+.rules li p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.rule-done { margin: 6px 0 10px; font-size: 14px; font-weight: 700; color: #0d1a3e; background: #fff6dc; border-left: 4px solid var(--coral); padding: 8px 12px; border-radius: 4px; text-align: left; }
+@media (min-width: 700px) { .rules { grid-template-columns: 1fr 1fr; } .rules li:last-child { grid-column: 1 / -1; } }

@@ -10,15 +10,15 @@
 <meta property="og:description" content="상상인그룹 임직원 1인 1박스 증정 · 신청 12/4~12/10 · 배부 12/16~12/18">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://taegik.github.io/juldang-yearend-event/">
-<meta property="og:image" content="https://taegik.github.io/juldang-yearend-event/assets/og.png?v=4">
+<meta property="og:image" content="https://taegik.github.io/juldang-yearend-event/assets/og.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://taegik.github.io/juldang-yearend-event/assets/og.png?v=4">
+<meta name="twitter:image" content="https://taegik.github.io/juldang-yearend-event/assets/og.png?v=5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261203g">
+<link rel="stylesheet" href="style.css?v=20261203h">
 </head>
 <body>
 
@@ -37,7 +37,7 @@
 
     <div class="stage">
       <figure class="ceo">
-        <div class="ceo-circle"><img src="assets/ceo.webp?v=20261203g" alt="주당의비결을 들고 있는 메디카코리아 대표님 일러스트"></div>
+        <div class="ceo-circle"><img src="assets/ceo.webp?v=20261203h" alt="주당의비결을 들고 있는 메디카코리아 대표님 일러스트"></div>
         <figcaption>메디카코리아 대표님</figcaption>
       </figure>
       <div class="badge" aria-hidden="true"><span>1인<br>1박스</span></div>
@@ -50,7 +50,7 @@
       <span class="chip chip-hot" id="chipDday">D-day</span>
       <span class="chip" id="chipRemain">남은 물량</span>
     </div>
-    <a class="cta" href="#apply">송년회 선물 신청하기</a>
+    <a class="cta cta-rule" href="#apply"><small>도전 · 완성보다 속도, 성공보다 시도!</small><span>지금 신청하기</span></a>
   </div>
 </header>
 
@@ -130,7 +130,7 @@
       </div>
     </div>
     <div class="bar"><div class="bar-fill" id="barFill" style="width:0%"></div></div>
-    <h3 class="sub">계열사별 신청 현황 <small>(신청 / 배정 수량)</small></h3>
+    <h3 class="sub"><span class="rule-tag t-link">연결</span> 우리 팀을 넘어, 우리 회사의 현황 <small>(계열사별 신청 / 배정 수량)</small></h3>
     <ul class="aff-list" id="affList"><li class="empty">아직 신청이 없어요. 우리 계열사가 1등이 되어 보세요!</li></ul>
   </div>
 </section>
@@ -142,7 +142,7 @@
 
   <form id="applyForm" class="form card light" novalidate autocomplete="on">
     <p class="form-help">필수 항목(<i class="req">*</i>)을 입력해 주세요. 신청 후 입력하신 이메일로 접수 확인 메일이 회신됩니다. 제품은 12/16~12/18 소속 회사 경영지원팀에서 받으실 수 있어요.</p>
-    <p class="form-warn"><b>1인 1박스가 최대입니다.</b> 수량은 계열사별로 배정되어 있어요. 본인 몫을 다른 분이 대신 신청하지 않았는지 확인하시고, 중복 신청에 유의해 주세요.</p>
+    <p class="form-warn"><b>1인 1박스가 최대입니다.</b> 수량은 계열사별로 배정되어 있어요. 본인 몫을 다른 분이 대신 신청하지 않았는지 확인하시고, 중복 신청에 유의해 주세요. <span class="rule-tag t-respect">존중</span> 다름을 인정하듯, 동료의 몫도 존중해요.</p>
 
     <fieldset>
       <legend>1. 신청자 정보</legend>
@@ -179,6 +179,7 @@
           <span class="qty-total" id="qtyTotal">= 10병</span>
         </div>
         <small>한 번에 최대 <span id="maxQtyText">30</span>박스까지 신청할 수 있어요.</small>
+        <small class="rule-line"><span class="rule-tag t-link">연결</span> 직급에 상관없이, 누구나 회식·행사 대표로 신청할 수 있어요.</small>
         <small class="pool-hint" id="poolHint" aria-live="polite">계열사를 선택하면 남은 배정 수량이 보여요.</small>
       </div>
       <label class="f">회식·행사 메모 (선택)
@@ -188,6 +189,7 @@
 
     <fieldset>
       <legend>3. 대표님께 한 줄 댓글</legend>
+      <p class="rule-line"><span class="rule-tag t-respect">존중</span> 우리는 뒤에서 말하지 않는다. 대표님께 앞에서 한 줄!</p>
       <label class="f">송년회 각오, 감사 인사, 한마디 무엇이든! <i class="req">*</i>
         <input type="text" name="comment" id="comment" maxlength="60" required placeholder="예) 든든하게 달리겠습니다!">
         <small><span id="commentCount">0</span>/60자 · 아래 댓글 월에 계열사와 이름(성만 표시)이 함께 노출됩니다.</small>
@@ -219,7 +221,7 @@
 
 <section class="sec" id="wall">
   <h2 class="ribbon ribbon-alt"><span>대표님께 한마디 (댓글 월)</span></h2>
-  <p class="wall-intro">신청과 함께 남겨 주신 한 줄 댓글이 이곳에 계속 쌓입니다. 서로 응원해 주세요!</p>
+  <p class="wall-intro">신청과 함께 남겨 주신 한 줄 댓글이 이곳에 계속 쌓입니다. 뒤에서 말하지 않고, 앞에서 서로 응원해 주세요!</p>
   <div class="wall" id="wallList"><p class="empty">아직 댓글이 없어요. 첫 댓글을 남겨 주세요!</p></div>
   <button type="button" class="btn-sub btn-more" id="btnMore" hidden>댓글 더 보기</button>
 </section>
@@ -284,6 +286,18 @@
   <p class="mini center" id="contactText"></p>
 </section>
 
+<section class="sec" id="rules">
+  <h2 class="ribbon"><span>이번 이벤트에 담긴 Winning Rules</span></h2>
+  <p class="wall-intro">상상인그룹 핵심가치 도전·연결·존중, 9가지 Winning Rules 중 이 이벤트에 담은 5가지예요.</p>
+  <ul class="rules">
+    <li><span class="rule-tag">도전</span><b>완성보다 속도, 성공보다 시도</b><p>고민은 짧게, 선착순 신청에 먼저 도전해 보세요.</p></li>
+    <li><span class="rule-tag t-link">연결</span><b>우리 팀을 넘어 우리 회사의 답을 찾는다</b><p>계열사를 넘어 그룹 전체가 함께하는 송년회예요.</p></li>
+    <li><span class="rule-tag t-link">연결</span><b>직급에 상관없이 전원이 의사결정에 참여해야 한다</b><p>직급과 상관없이 누구나 회식 대표로 신청할 수 있어요.</p></li>
+    <li><span class="rule-tag t-respect">존중</span><b>우리는 뒤에서 말하지 않는다</b><p>대표님께 앞에서 한 줄, 서로에게는 응원의 댓글을 남겨 주세요.</p></li>
+    <li><span class="rule-tag t-respect">존중</span><b>다름을 인정해라. 내가 틀릴 수도 있다</b><p>동료의 몫도 존중하는 1인 1박스, 중복 신청에 유의해 주세요.</p></li>
+  </ul>
+</section>
+
 </main>
 
 <footer class="footer">
@@ -292,7 +306,7 @@
   <p class="copy">본 이벤트는 상상인그룹 임직원 대상으로 진행됩니다. © MEDICAKOREA</p>
 </footer>
 
-<script src="config.js?v=20261203g"></script>
-<script src="app.js?v=20261203g"></script>
+<script src="config.js?v=20261203h"></script>
+<script src="app.js?v=20261203h"></script>
 </body>
 </html>

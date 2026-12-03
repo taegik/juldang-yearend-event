@@ -269,6 +269,9 @@
     function add(tag, txt, cls) { var e = document.createElement(tag); if (cls) e.className = cls; e.textContent = txt; box.appendChild(e); return e; }
     add('h3', '접수 완료!');
     add('p', '메디카코리아가 쏘는 주당의비결 Energy, 신청이 접수되었어요.');
+    var rd = add('p', '', 'rule-done');
+    var tg = document.createElement('span'); tg.className = 'rule-tag'; tg.textContent = '도전';
+    rd.appendChild(tg); rd.appendChild(document.createTextNode('완성보다 속도, 성공보다 시도! 먼저 신청해 주셔서 감사합니다.'));
     add('div', r.id || '', 'big-id');
     var dl = document.createElement('dl');
     [['계열사', p.aff], ['신청자', p.dept + ' ' + p.name], ['수량', p.qty + '박스 (' + (p.qty * (C.boxSize || 10)) + '병)']].concat(p.memo ? [['회식·행사', p.memo]] : []).concat([
