@@ -328,6 +328,7 @@ function mailHtml_(title, intro, rows, foot) {
   return '<div style="font-family:Malgun Gothic,sans-serif;color:#0d1a3e;max-width:560px">' +
     '<h2 style="margin:0 0 8px">' + esc_(title) + '</h2><p>' + intro + '</p>' +
     '<table style="border-collapse:collapse;width:100%;font-size:14px">' + tr + '</table>' +
+    '<p style="font-size:13px;background:#fff6dc;border-left:4px solid #ff5a4f;padding:8px 12px"><b>[도전]</b> 완성보다 속도, 성공보다 시도! 먼저 신청해 주셔서 감사합니다.</p>' +
     '<p style="font-size:13px">' + foot + '<br>' + esc_(CONFIG.CONTACT_TEXT) + '</p>' +
     '<p style="font-size:12px;color:#7a84a8">건전한 송년 문화, 메디카코리아가 함께합니다. 과도한 음주는 건강을 해칩니다.</p></div>';
 }
