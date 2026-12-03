@@ -61,7 +61,7 @@ function overMsg_(pool, left) {
 var HEADERS = [
   '신청번호', '접수시각', '계열사', '부서', '이름', '이메일', '연락처',
   '댓글', '댓글노출(Y/N)', '상태(접수/배부완료/취소)', '메모',
-  '수량(박스)', '회식·행사'
+  '수량(박스)', '회식·행사', '담당자 아이디어'
 ];
 var COL = {}; HEADERS.forEach(function (h, i) { COL[h] = i; });
 var STATUS = '상태(접수/배부완료/취소)';
@@ -238,6 +238,7 @@ function apply_(p) {
   row[COL[STATUS]] = '접수';
   row[COL['수량(박스)']] = qty;
   row[COL['회식·행사']] = clean_(p.memo, 40);
+  row[COL['담당자 아이디어']] = clean_(p.idea, 200);
   var nr = sh.getLastRow() + 1;
   sh.getRange(nr, COL['연락처'] + 1).setNumberFormat('@');
   sh.getRange(nr, 1, 1, HEADERS.length).setValues([row]);
@@ -258,6 +259,7 @@ function validateApply_(p) {
   var q = Number(p.qty);
   if (!(q >= 1 && q <= CONFIG.MAX_QTY && Math.floor(q) === q)) return '신청 수량은 1~' + CONFIG.MAX_QTY + '박스 사이의 숫자로 입력해 주세요.';
   if (p.memo && String(p.memo).length > 40) return '회식·행사 메모는 40자 이내로 입력해 주세요.';
+  if (p.idea && String(p.idea).length > 200) return '아이디어는 200자 이내로 입력해 주세요.';
   return '';
 }
 
@@ -341,7 +343,8 @@ function sendApplyMail_(p, id) {
       [['신청번호', id], ['계열사', p.aff], ['신청자', p.dept + ' ' + p.name],
        ['수량', qty + '박스 (' + (qty * CONFIG.BOX_SIZE) + '병)']]
       .concat(p.memo ? [['회식·행사', p.memo]] : [])
-      .concat([['받는 곳', p.aff + ' 경영지원팀 (' + CONFIG.DISTRIBUTE_TEXT + ' 배부)'], ['한 줄 댓글', p.comment]]),
+      .concat([['받는 곳', p.aff + ' 경영지원팀 (' + CONFIG.DISTRIBUTE_TEXT + ' 배부)'], ['한 줄 댓글', p.comment]])
+      .concat(p.idea ? [['담당자 아이디어', clean_(p.idea, 200)]] : []),
       esc_(CONFIG.DELIVERY_TEXT));
     MailApp.sendEmail({ to: String(p.email).trim(), subject: '[접수 확인] ' + CONFIG.EVENT_TITLE + ' (' + id + ')', htmlBody: html, name: CONFIG.MAIL_SENDER_NAME });
     return true;
