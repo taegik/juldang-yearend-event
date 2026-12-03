@@ -47,6 +47,23 @@
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var PHONE_RE = /^01[016789]-\d{3,4}-\d{4}$/;
 
+  /* ---------- 계열사별 배정 수량 ---------- */
+  function getPools() {
+    if (state.stats && state.stats.pools) return state.stats.pools;
+    return (C.pools || []).map(function (p) { return { name: p.name, affs: p.affs, limit: p.limit, used: 0, remaining: p.limit }; });
+  }
+  function poolFor(aff) {
+    var ps = getPools();
+    for (var i = 0; i < ps.length; i++) if (ps[i].affs.indexOf(aff) >= 0) return ps[i];
+    return null;
+  }
+  function soldOutMsg(p) {
+    return p.name + '에 배정된 수량(' + p.limit + '박스)이 모두 소진되었어요. 혹시 본인 외에 다른 분 몫까지 함께 신청한 분이 있는지 확인해 주세요. 1인 1박스가 최대이니 중복 신청에 유의해 주세요.';
+  }
+  function overMsg(p) {
+    return p.name + '의 남은 수량은 ' + p.remaining + '박스예요. 신청 수량을 줄여 주세요. 1인 1박스가 최대이니 중복 신청에 유의해 주세요.';
+  }
+
   /* ---------- 데모 데이터 (미리보기 모드 전용) ---------- */
   var DEMO_KEY = 'juldang-demo-v2';
   function demoLoad() {
@@ -69,18 +86,24 @@
   }
   function demoSave(s) { try { localStorage.setItem(DEMO_KEY, JSON.stringify(s)); } catch (e) {} }
   function demoStats() {
-    var s = demoLoad(), total = C.totalBoxes || 1244, by = {};
+    var s = demoLoad(), by = {};
     Object.keys(s.by).forEach(function (k) { by[k] = { count: s.by[k], boxes: s.by[k] }; });
+    var pools = (C.pools || []).map(function (p) {
+      var u = 0; p.affs.forEach(function (a) { u += s.by[a] || 0; });
+      return { name: p.name, affs: p.affs, limit: p.limit, used: u, remaining: Math.max(0, p.limit - u) };
+    });
+    var total = pools.reduce(function (t, p) { return t + p.limit; }, 0) || C.totalBoxes;
     return {
-      ok: true, total: total, used: s.used, applications: s.apps || 12, remaining: Math.max(0, total - s.used), open: true, byAffiliate: by,
+      ok: true, total: total, used: s.used, applications: s.apps || 12, remaining: pools.reduce(function (t, p) { return t + p.remaining; }, 0), open: true, byAffiliate: by, pools: pools,
       comments: s.comments.slice().sort(function (a, b) { return b.ts - a.ts; })
     };
   }
   function demoSubmit(p) {
-    var s = demoLoad(), total = C.totalBoxes || 1244, q = Math.max(1, parseInt(p.qty, 10) || 1);
+    var s = demoLoad(), q = Math.max(1, parseInt(p.qty, 10) || 1);
     if (p.type === 'photo') { s.photos = (s.photos || 0) + 1; demoSave(s); return { ok: true, id: 'PH-' + ('0000' + s.photos).slice(-4), mailSent: false }; }
-    if (total - s.used < 1) return { ok: false, code: 'SOLD_OUT', error: '준비한 물량이 모두 소진되었습니다.' };
-    if (q > total - s.used) return { ok: false, code: 'OVER', error: '남은 물량은 ' + (total - s.used) + '박스예요. 신청 수량을 줄여 주세요.' };
+    var pl = demoStats().pools.filter(function (x) { return x.affs.indexOf(p.aff) >= 0; })[0];
+    if (pl && pl.remaining < 1) return { ok: false, code: 'SOLD_OUT', error: soldOutMsg(pl) };
+    if (pl && q > pl.remaining) return { ok: false, code: 'OVER', error: overMsg(pl) };
     s.used += q; s.seq += 1; s.apps = (s.apps || 12) + 1;
     s.by[p.aff] = (s.by[p.aff] || 0) + q;
     s.comments.push({ id: Date.now(), aff: p.aff, name: maskName(p.name), text: p.comment, ts: Date.now() });
@@ -110,25 +133,25 @@
     $('chipRemain').textContent = '남은 물량 ' + fmt(rem) + '박스';
 
     var list = $('affList');
-    var by = st.byAffiliate || {};
-    var bx = function (n) { return by[n].boxes != null ? by[n].boxes : by[n].count; };
-    var names = Object.keys(by).sort(function (a, b) { return bx(b) - bx(a); });
+    var ps = st.pools || [];
     list.innerHTML = '';
-    if (!names.length) {
+    if (!ps.length) {
       var li = document.createElement('li'); li.className = 'empty';
-      li.textContent = '아직 신청이 없어요. 우리 계열사가 1등이 되어 보세요!';
+      li.textContent = '신청 현황을 불러오는 중이에요.';
       list.appendChild(li);
     } else {
-      var max = Math.max.apply(null, names.map(function (n) { return bx(n); })) || 1;
-      names.forEach(function (n) {
-        var li2 = document.createElement('li');
-        var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = n;
+      ps.forEach(function (p) {
+        var full = p.remaining <= 0;
+        var li2 = document.createElement('li'); if (full) li2.className = 'full';
+        var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = p.name; nm.title = p.name;
         var mt = document.createElement('span'); mt.className = 'meter';
-        var bar = document.createElement('i'); bar.style.width = (bx(n) / max * 100) + '%'; mt.appendChild(bar);
-        var ct = document.createElement('span'); ct.className = 'ct'; ct.textContent = fmt(bx(n)) + '박스';
+        var bar = document.createElement('i'); bar.style.width = (p.limit ? Math.min(100, p.used / p.limit * 100) : 0) + '%'; mt.appendChild(bar);
+        var ct = document.createElement('span'); ct.className = 'ct';
+        ct.textContent = full ? '소진' : fmt(p.used) + ' / ' + fmt(p.limit);
         li2.appendChild(nm); li2.appendChild(mt); li2.appendChild(ct); list.appendChild(li2);
       });
     }
+    updatePoolHint();
 
     var closed = st.open === false || (st.open == null && new Date() > new Date(C.closeAt));
     var soldOut = rem <= 0;
@@ -140,6 +163,18 @@
     renderDday(closed || soldOut);
     state.comments = st.comments || [];
     renderComments(true);
+  }
+
+  function updatePoolHint() {
+    var el = $('poolHint'); if (!el) return;
+    var aff = $('aff') ? $('aff').value : '';
+    var pl = aff ? poolFor(aff) : null;
+    el.className = 'pool-hint';
+    if (!pl) { el.textContent = '계열사를 선택하면 남은 배정 수량이 보여요.'; return; }
+    if (pl.remaining <= 0) { el.textContent = soldOutMsg(pl); el.className = 'pool-hint low'; return; }
+    el.textContent = pl.name + ' 배정 ' + pl.limit + '박스 중 ' + pl.remaining + '박스 남았어요.' + (pl.affs.length > 1 ? ' (두 소속이 함께 쓰는 수량)' : '');
+    if (pl.remaining <= 10) el.className = 'pool-hint low';
+    if (state.syncQty) state.syncQty();
   }
 
   function renderDday(closed) {
@@ -199,8 +234,11 @@
     if (!EMAIL_RE.test(f.email.value)) { f.email.classList.add('invalid'); f.email.focus(); return '이메일 형식을 확인해 주세요.'; }
     var q = Number(f.qty.value), mq = C.maxQty || 30;
     if (!(q >= 1 && q <= mq && Math.floor(q) === q)) { f.qty.classList.add('invalid'); f.qty.focus(); return '신청 수량은 1~' + mq + '박스 사이의 숫자로 입력해 주세요.'; }
-    var st = state.stats;
-    if (st && st.remaining != null && q > st.remaining) { f.qty.classList.add('invalid'); f.qty.focus(); return '남은 물량은 ' + st.remaining + '박스예요. 신청 수량을 줄여 주세요.'; }
+    var pl = poolFor(f.aff.value);
+    if (pl && state.stats && state.stats.pools) {
+      if (pl.remaining <= 0) { f.aff.classList.add('invalid'); return soldOutMsg(pl); }
+      if (q > pl.remaining) { f.qty.classList.add('invalid'); f.qty.focus(); return overMsg(pl); }
+    }
     return '';
   }
 
@@ -321,18 +359,25 @@
     fillAffSelect($('aff'));
     $('phone').addEventListener('input', function (e) { e.target.value = fmtPhone(e.target.value); });
     $('comment').addEventListener('input', function () { $('commentCount').textContent = $('comment').value.length; });
-    var maxQ = C.maxQty || 30, bs = C.boxSize || 10, qIn = $('qty');
-    qIn.max = maxQ; $('maxQtyText').textContent = maxQ; $('boxBottles').textContent = bs;
+    var baseMax = C.maxQty || 30, bs = C.boxSize || 10, qIn = $('qty');
+    $('maxQtyText').textContent = baseMax; $('boxBottles').textContent = bs;
+    function curMax() {
+      var pl = poolFor($('aff').value);
+      return pl && pl.remaining > 0 ? Math.min(baseMax, pl.remaining) : baseMax;
+    }
     function syncQty() {
+      var maxQ = curMax(); qIn.max = maxQ;
       var v = Math.floor(Number(qIn.value)); if (!(v >= 1)) v = 1; if (v > maxQ) v = maxQ;
       if (qIn.value !== '' && String(v) !== qIn.value) qIn.value = v;
       $('qtyTotal').textContent = '= ' + ((Number(qIn.value) || 1) * bs) + '병';
       qIn.classList.remove('invalid');
     }
+    state.syncQty = syncQty;
     $('qtyMinus').addEventListener('click', function () { qIn.value = Math.max(1, (Number(qIn.value) || 1) - 1); syncQty(); });
-    $('qtyPlus').addEventListener('click', function () { qIn.value = Math.min(maxQ, (Number(qIn.value) || 0) + 1); syncQty(); });
+    $('qtyPlus').addEventListener('click', function () { qIn.value = Math.min(curMax(), (Number(qIn.value) || 0) + 1); syncQty(); });
     qIn.addEventListener('input', syncQty);
     qIn.addEventListener('blur', function () { if (qIn.value === '') { qIn.value = 1; } syncQty(); });
+    $('aff').addEventListener('change', function () { $('aff').classList.remove('invalid'); updatePoolHint(); syncQty(); });
     $('applyForm').addEventListener('submit', onApply);
     initPhoto();
     $('btnMore').addEventListener('click', function () { renderComments(false); });

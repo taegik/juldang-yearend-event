@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261203b">
+<link rel="stylesheet" href="style.css?v=20261203c">
 </head>
 <body>
 
@@ -90,7 +90,8 @@
   </div>
 
   <ul class="affs" id="affChips" aria-label="참여 계열사"></ul>
-  <p class="note center">* 신청하신 분께 1인 1박스를 드립니다. (회식 대표 신청은 인원수만큼, 1회 최대 30박스) 개별 배송은 없으며, 소속 회사 경영지원팀에서 받아 가세요.</p>
+  <p class="note center">* 신청하신 분께 1인 1박스를 드립니다. (회식 대표 신청은 인원수만큼, 1회 최대 30박스) 수량은 계열사별로 배정되어 있고, 개별 배송은 없으며 소속 회사 경영지원팀에서 받아 가세요.</p>
+  <p class="note center warn">⚠ <b>1인 1박스가 최대</b>입니다. 대표로 여러 박스를 신청하셨다면 같은 분이 중복 신청하지 않도록 유의해 주세요.</p>
 </section>
 
 <section class="sec" id="why">
@@ -129,7 +130,7 @@
       </div>
     </div>
     <div class="bar"><div class="bar-fill" id="barFill" style="width:0%"></div></div>
-    <h3 class="sub">계열사별 신청 현황</h3>
+    <h3 class="sub">계열사별 신청 현황 <small>(신청 / 배정 수량)</small></h3>
     <ul class="aff-list" id="affList"><li class="empty">아직 신청이 없어요. 우리 계열사가 1등이 되어 보세요!</li></ul>
   </div>
 </section>
@@ -141,6 +142,7 @@
 
   <form id="applyForm" class="form card light" novalidate autocomplete="on">
     <p class="form-help">필수 항목(<i class="req">*</i>)을 입력해 주세요. 신청 후 입력하신 이메일로 접수 확인 메일이 회신됩니다. 제품은 12/16~12/18 소속 회사 경영지원팀에서 받으실 수 있어요.</p>
+    <p class="form-warn"><b>1인 1박스가 최대입니다.</b> 수량은 계열사별로 배정되어 있어요. 본인 몫을 다른 분이 대신 신청하지 않았는지 확인하시고, 중복 신청에 유의해 주세요.</p>
 
     <fieldset>
       <legend>1. 신청자 정보</legend>
@@ -177,6 +179,7 @@
           <span class="qty-total" id="qtyTotal">= 10병</span>
         </div>
         <small>한 번에 최대 <span id="maxQtyText">30</span>박스까지 신청할 수 있어요.</small>
+        <small class="pool-hint" id="poolHint" aria-live="polite">계열사를 선택하면 남은 배정 수량이 보여요.</small>
       </div>
       <label class="f">회식·행사 메모 (선택)
         <input type="text" name="memo" id="memo" maxlength="40" placeholder="예) 영업팀 송년회 12/12, 12명">
@@ -274,7 +277,7 @@
   <div class="faq">
     <details><summary>제품은 어디서, 언제 받나요?</summary><p id="faqDelivery"></p></details>
     <details><summary>신청하지 않아도 받을 수 있나요?</summary><p>이번에는 신청하신 분께 1인 1박스를 전달합니다. 신청 기간(12/4~12/10) 안에 신청해 주세요.</p></details>
-    <details><summary>신청은 몇 번, 몇 박스까지 가능한가요?</summary><p>기본은 1인 1박스(10병)입니다. 회식·행사 대표로 신청하실 때는 참석 인원만큼 박스 수를 입력하세요(1회 최대 30박스). 같은 이메일로는 한 번만 신청할 수 있고, 준비한 물량(총 1,244박스)이 소진되면 조기 마감될 수 있습니다.</p></details>
+    <details><summary>신청은 몇 번, 몇 박스까지 가능한가요?</summary><p>기본은 1인 1박스(10병)입니다. 회식·행사 대표로 신청하실 때는 참석 인원만큼 박스 수를 입력하세요(1회 최대 30박스). 같은 이메일로는 한 번만 신청할 수 있고, 계열사별로 배정된 수량이 소진되면 해당 계열사는 조기 마감됩니다. 1인 1박스가 최대이니 중복 신청에 유의해 주세요.</p></details>
     <details><summary>신청을 수정하거나 취소하고 싶어요.</summary><p>접수 확인 메일에 적힌 신청번호와 함께 아래 문의처로 연락해 주세요.</p></details>
     <details><summary>인증샷은 어떻게 응모하나요?</summary><p>이 페이지 아래쪽 인증샷 이벤트 폼에 사진을 올려 주세요. 추첨으로 선정된 분께 1박스를 추가로 드립니다. 당첨은 이메일로 안내해 드려요.</p></details>
   </div>
@@ -289,7 +292,7 @@
   <p class="copy">본 이벤트는 상상인그룹 임직원 대상으로 진행됩니다. © MEDICAKOREA</p>
 </footer>
 
-<script src="config.js?v=20261203b"></script>
-<script src="app.js?v=20261203b"></script>
+<script src="config.js?v=20261203c"></script>
+<script src="app.js?v=20261203c"></script>
 </body>
 </html>

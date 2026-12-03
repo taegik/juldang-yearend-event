@@ -247,3 +247,18 @@ legend { font-weight: 900; font-size: 16px; margin-bottom: 8px; padding: 0; colo
   html { scroll-behavior: auto; }
 }
 .form .mini { color: #4a4d68; }
+
+.note.warn { color: var(--yellow); margin-top: 4px; }
+.note.warn b { color: #fff; }
+.form-warn { background: #fff1ef; border: 2px solid var(--coral); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: #4a1d1a; margin: 0 0 14px; }
+.pool-hint { color: #4a4d68; }
+.pool-hint.low { color: #b3261e; font-weight: 700; }
+.aff-list li { grid-template-columns: 10.5em 1fr 6.4em; }
+.aff-list li.full .meter i { background: var(--coral); }
+.aff-list li.full .ct { color: var(--coral); font-weight: 700; }
+.sub small { font-weight: 400; font-size: .75em; opacity: .75; }
+.card.light p { color: #3a3d58; }
+.card.light .form-help { color: #3a3d58; }
+.card.light .form-warn { color: #4a1d1a; }
+.card.light .form-error { color: #b3261e; }
+.card.light .mini { color: #4a4d68; }
