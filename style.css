@@ -66,8 +66,8 @@ a { color: inherit; }
   background: var(--coral); color: #fff; font-weight: 900; font-size: 13px; padding: 5px 14px; border: 3px solid var(--ink); white-space: nowrap;
 }
 .badge {
-  position: absolute; right: -52px; top: -6px; width: 92px; height: 92px; border-radius: 50%;
-  background: var(--coral); border: 4px solid var(--ink); color: #fff; display: grid; place-items: center; transform: rotate(12deg);
+  position: absolute; left: -52px; top: -6px; width: 92px; height: 92px; border-radius: 50%;
+  background: var(--coral); border: 4px solid var(--ink); color: #fff; display: grid; place-items: center; transform: rotate(-12deg);
   font-family: 'Black Han Sans', sans-serif; font-size: 22px; line-height: 1.1; box-shadow: 4px 4px 0 var(--ink);
 }
 .hero-sub { margin-top: 34px; font-size: 20px; font-weight: 700; }
@@ -241,7 +241,7 @@ legend { font-weight: 900; font-size: 16px; margin-bottom: 8px; padding: 0; colo
   .card.light { padding: 30px 34px; }
 }
 @media (min-width: 980px) { .wall { columns: 3; } }
-@media (max-width: 380px) { .badge { right: -36px; width: 80px; height: 80px; font-size: 19px; } }
+@media (max-width: 380px) { .badge { left: -36px; width: 80px; height: 80px; font-size: 19px; } }
 @media (prefers-reduced-motion: reduce) {
   .sunburst, .ticker-track, .note-card.fresh { animation: none; }
   html { scroll-behavior: auto; }
