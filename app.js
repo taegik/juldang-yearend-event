@@ -249,7 +249,7 @@
     if (err) return showError('formError', err);
     var p = {
       type: 'apply', aff: f.aff.value, dept: f.dept.value.trim(), name: f.name.value.trim(),
-      email: f.email.value.trim(), phone: f.phone.value, qty: Number(f.qty.value), memo: f.memo.value.trim(), comment: f.comment.value.trim(),
+      email: f.email.value.trim(), phone: f.phone.value, qty: Number(f.qty.value), memo: f.memo.value.trim(), comment: f.comment.value.trim(), idea: f.idea.value.trim(),
       consent: f.consent.checked, website: f.website.value
     };
     var btn = $('btnSubmit'); btn.disabled = true; btn.textContent = '접수 중...';
@@ -361,6 +361,7 @@
     fillAffSelect($('aff'));
     $('phone').addEventListener('input', function (e) { e.target.value = fmtPhone(e.target.value); });
     $('comment').addEventListener('input', function () { $('commentCount').textContent = $('comment').value.length; });
+    $('idea').addEventListener('input', function () { $('ideaCount').textContent = $('idea').value.length; });
     var baseMax = C.maxQty || 30, bs = C.boxSize || 10, qIn = $('qty');
     $('maxQtyText').textContent = baseMax; $('boxBottles').textContent = bs;
     function curMax() {

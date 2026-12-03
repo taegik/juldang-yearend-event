@@ -284,3 +284,6 @@ legend { font-weight: 900; font-size: 16px; margin-bottom: 8px; padding: 0; colo
 
 /* 남은 물량 재미 문구 */
 .status-box .fun-msg { margin: 14px 0 0; padding: 10px 14px; background: #fff6dc; color: #2a2140 !important; border-left: 5px solid var(--coral); border-radius: 8px; font-weight: 700; font-size: 14.5px; line-height: 1.5; }
+
+.f textarea { display: block; width: 100%; margin-top: 5px; padding: 11px 12px; font-size: 15.5px; font-family: inherit; line-height: 1.5; resize: vertical; border: 2px solid #20274d; border-radius: 10px; background: #fff; color: #1b1c2e; }
+.f textarea:focus { outline: 3px solid var(--yellow); outline-offset: 1px; }
