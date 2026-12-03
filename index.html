@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261203h">
+<link rel="stylesheet" href="style.css?v=20261203i">
 </head>
 <body>
 
@@ -37,7 +37,7 @@
 
     <div class="stage">
       <figure class="ceo">
-        <div class="ceo-circle"><img src="assets/ceo.webp?v=20261203h" alt="주당의비결을 들고 있는 메디카코리아 대표님 일러스트"></div>
+        <div class="ceo-circle"><img src="assets/ceo.webp?v=20261203i" alt="주당의비결을 들고 있는 메디카코리아 대표님 일러스트"></div>
         <figcaption>메디카코리아 대표님</figcaption>
       </figure>
       <div class="badge" aria-hidden="true"><span>1인<br>1박스</span></div>
@@ -59,6 +59,13 @@
 </div>
 
 <main>
+
+<section class="sec" id="wall">
+  <h2 class="ribbon ribbon-alt"><span>대표님께 한마디 (댓글 월)</span></h2>
+  <p class="wall-intro">신청과 함께 남겨 주신 한 줄 댓글이 계속 쌓입니다. 뒤에서 말하지 않고, 앞에서 서로 응원해 주세요!</p>
+  <div class="wall" id="wallList"><p class="empty">아직 댓글이 없어요. 첫 댓글을 남겨 주세요!</p></div>
+  <button type="button" class="btn-sub btn-more" id="btnMore" hidden>댓글 더 보기</button>
+</section>
 
 <section class="sec" id="gift">
   <div class="gift-card">
@@ -130,8 +137,7 @@
       </div>
     </div>
     <div class="bar"><div class="bar-fill" id="barFill" style="width:0%"></div></div>
-    <h3 class="sub"><span class="rule-tag t-link">연결</span> 우리 팀을 넘어, 우리 회사의 현황 <small>(계열사별 신청 / 배정 수량)</small></h3>
-    <ul class="aff-list" id="affList"><li class="empty">아직 신청이 없어요. 우리 계열사가 1등이 되어 보세요!</li></ul>
+    <p class="fun-msg" id="funMsg" aria-live="polite">건배 준비 완료! 잔이 가득 남아 있어요.</p>
   </div>
 </section>
 
@@ -219,13 +225,6 @@
   <div id="doneBox" class="done card light" hidden></div>
 </section>
 
-<section class="sec" id="wall">
-  <h2 class="ribbon ribbon-alt"><span>대표님께 한마디 (댓글 월)</span></h2>
-  <p class="wall-intro">신청과 함께 남겨 주신 한 줄 댓글이 이곳에 계속 쌓입니다. 뒤에서 말하지 않고, 앞에서 서로 응원해 주세요!</p>
-  <div class="wall" id="wallList"><p class="empty">아직 댓글이 없어요. 첫 댓글을 남겨 주세요!</p></div>
-  <button type="button" class="btn-sub btn-more" id="btnMore" hidden>댓글 더 보기</button>
-</section>
-
 <section class="sec" id="photo">
   <div class="bonus-card">
     <span class="bonus-tag">BONUS</span>
@@ -306,7 +305,7 @@
   <p class="copy">본 이벤트는 상상인그룹 임직원 대상으로 진행됩니다. © MEDICAKOREA</p>
 </footer>
 
-<script src="config.js?v=20261203h"></script>
-<script src="app.js?v=20261203h"></script>
+<script src="config.js?v=20261203i"></script>
+<script src="app.js?v=20261203i"></script>
 </body>
 </html>

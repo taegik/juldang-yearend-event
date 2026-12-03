@@ -122,6 +122,21 @@
     return fetch(API, { method: 'POST', body: JSON.stringify(payload) }).then(function (r) { return r.json(); });
   }
 
+  /* 소진율 10%마다 바뀌는 재미 문구 (0~9: 소진율 구간, 10: 전량 소진) */
+  var FUN = [
+    '건배 준비 완료! 잔이 가득 남아 있어요.',
+    '슬슬 잔이 비워지기 시작했어요. 먼저 신청하는 분이 승자!',
+    '벌써 다섯 박스 중 한 박스가 사라졌어요. 소문이 났나 봐요!',
+    '분위기 달아오르는 중! 옆 팀은 이미 신청했을지도 몰라요.',
+    '곧 절반이에요. 머뭇거리면 한 잔 놓칠 수 있어요!',
+    '절반 돌파! 이제부터 속도전입니다.',
+    '남은 잔이 빠르게 줄고 있어요. 회식 대표님, 서두르세요!',
+    '이제 3분의 1도 안 남았어요. 슬슬 마음이 급해지는 시간!',
+    '마지막 라운드 돌입! 지금 아니면 못 마셔요.',
+    '바닥이 보여요! 마지막 한 잔의 주인공은 누구?',
+    '오늘의 건배는 여기까지! 다음 송년회에서 만나요.'
+  ];
+
   /* ---------- 렌더링 ---------- */
   function renderStats(st) {
     state.stats = st;
@@ -132,25 +147,9 @@
     $('barFill').style.width = (total ? Math.min(100, used / total * 100) : 0) + '%';
     $('chipRemain').textContent = '남은 물량 ' + fmt(rem) + '박스';
 
-    var list = $('affList');
-    var ps = st.pools || [];
-    list.innerHTML = '';
-    if (!ps.length) {
-      var li = document.createElement('li'); li.className = 'empty';
-      li.textContent = '신청 현황을 불러오는 중이에요.';
-      list.appendChild(li);
-    } else {
-      ps.forEach(function (p) {
-        var full = p.remaining <= 0;
-        var li2 = document.createElement('li'); if (full) li2.className = 'full';
-        var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = p.name; nm.title = p.name;
-        var mt = document.createElement('span'); mt.className = 'meter';
-        var bar = document.createElement('i'); bar.style.width = (p.limit ? Math.min(100, p.used / p.limit * 100) : 0) + '%'; mt.appendChild(bar);
-        var ct = document.createElement('span'); ct.className = 'ct';
-        ct.textContent = full ? '소진' : fmt(p.used) + ' / ' + fmt(p.limit);
-        li2.appendChild(nm); li2.appendChild(mt); li2.appendChild(ct); list.appendChild(li2);
-      });
-    }
+    var pct = total ? Math.min(100, used / total * 100) : 0;
+    $('funMsg').textContent = rem <= 0 ? FUN[10] : FUN[Math.min(9, Math.floor(pct / 10))];
+
     updatePoolHint();
 
     var closed = st.open === false || (st.open == null && new Date() > new Date(C.closeAt));

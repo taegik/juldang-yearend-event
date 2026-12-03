@@ -281,3 +281,6 @@ legend { font-weight: 900; font-size: 16px; margin-bottom: 8px; padding: 0; colo
 .rules li p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
 .rule-done { margin: 6px 0 10px; font-size: 14px; font-weight: 700; color: #0d1a3e; background: #fff6dc; border-left: 4px solid var(--coral); padding: 8px 12px; border-radius: 4px; text-align: left; }
 @media (min-width: 700px) { .rules { grid-template-columns: 1fr 1fr; } .rules li:last-child { grid-column: 1 / -1; } }
+
+/* 남은 물량 재미 문구 */
+.status-box .fun-msg { margin: 14px 0 0; padding: 10px 14px; background: #fff6dc; color: #2a2140 !important; border-left: 5px solid var(--coral); border-radius: 8px; font-weight: 700; font-size: 14.5px; line-height: 1.5; }
