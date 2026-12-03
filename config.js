@@ -15,8 +15,9 @@ window.EVENT_CONFIG = {
   // 배부 기간 (안내문 기준)
   distributeText: "12.16(수) ~ 12.18(금)",
 
-  // [가안] 선착순 상한(박스). 1인 1박스이므로 신청 인원 = 박스 수. Apps Script의 TOTAL_BOXES와 같은 값으로 맞춰 주세요.
-  totalBoxes: 100,
+  // 선착순 상한(박스). Apps Script의 TOTAL_BOXES와 같은 값으로 맞춰 주세요.
+  totalBoxes: 1244,
+  maxQty: 30,             // 한 번에 신청 가능한 최대 박스 수(회식 대표 신청용). Apps Script의 MAX_QTY와 같게!
   boxSize: 10,            // 1박스당 병 수
 
   // 참여 계열사 10개사 (안내문 기준 표기)

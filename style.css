@@ -159,6 +159,15 @@ legend { font-weight: 900; font-size: 16px; margin-bottom: 8px; padding: 0; colo
 }
 .f input:focus, .f select:focus { outline: 3px solid var(--yellow); outline-offset: 1px; }
 .f input.invalid, .f select.invalid { border-color: var(--coral); background: #fff1ef; }
+.f > .lbl { display: block; font-weight: 700; margin-bottom: 6px; }
+.f > .lbl small { display: inline; font-weight: 400; color: #5b5f7c; margin: 0; }
+.qty { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+.qty button { width: 46px; height: 46px; border-radius: 12px; border: 2px solid var(--ink); background: var(--yellow); color: var(--ink); font-size: 24px; font-weight: 900; line-height: 1; cursor: pointer; box-shadow: 0 3px 0 var(--ink); }
+.qty button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.qty input[type=number] { width: 92px; text-align: center; font-size: 22px; font-weight: 900; padding: 8px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); }
+.qty input[type=number]:focus { outline: 3px solid var(--yellow); outline-offset: 1px; }
+.qty input.invalid { border-color: var(--coral); background: #fff1ef; }
+.qty-total { font-weight: 800; color: var(--ink); }
 .row2 { display: grid; gap: 0 12px; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .consent { background: #fff; border: 2px dashed #20274d; border-radius: 12px; padding: 12px 14px; margin: 6px 0 14px; font-size: 14px; }
@@ -237,3 +246,4 @@ legend { font-weight: 900; font-size: 16px; margin-bottom: 8px; padding: 0; colo
   .sunburst, .ticker-track, .note-card.fresh { animation: none; }
   html { scroll-behavior: auto; }
 }
+.form .mini { color: #4a4d68; }
