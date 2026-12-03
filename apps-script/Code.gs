@@ -14,7 +14,20 @@
 
 // ===== 설정 (여기만 고치세요) =====
 var CONFIG = {
-  TOTAL_BOXES: 1244,                             // 선착순 상한(박스)
+  // 계열사별 배정 수량(박스). 전체 선착순 상한은 이 합계입니다. affs 에 여러 소속이 있으면 그 수량을 함께 씁니다.
+  POOLS: [
+    { name: '상상인', affs: ['상상인'], limit: 221 },
+    { name: '상상인저축은행', affs: ['상상인저축은행'], limit: 127 },
+    { name: '상상인플러스저축은행', affs: ['상상인플러스저축은행'], limit: 81 },
+    { name: '상상인증권', affs: ['상상인증권'], limit: 300 },
+    { name: '상상인선박기계', affs: ['상상인선박기계'], limit: 22 },
+    { name: '상상인플러스·상상인그룹', affs: ['상상인플러스', '상상인그룹'], limit: 30 },
+    { name: '시너지이노베이션', affs: ['시너지이노베이션'], limit: 78 },
+    { name: '엠아이텍', affs: ['엠아이텍'], limit: 176 },
+    { name: '바스노바', affs: ['바스노바'], limit: 70 },
+    { name: '메디카코리아', affs: ['메디카코리아'], limit: 164 },
+    { name: '뉴로바이오젠', affs: ['뉴로바이오젠'], limit: 5 }
+  ],
   MAX_QTY: 30,                                   // 한 번에 신청 가능한 최대 박스 수(회식 대표 신청용)
   CLOSE_AT: '2026-12-10T23:59:00+09:00',         // 신청 마감 시각
   SHEET_NAME: '신청',
@@ -27,9 +40,23 @@ var CONFIG = {
   DISTRIBUTE_TEXT: '12/16(수) ~ 12/18(금)',
   DELIVERY_TEXT: '각 계열사 경영지원팀 앞으로 일괄 발송되며, 12/16(수)~12/18(금)에 소속 회사 경영지원팀에서 배부합니다. (개별 배송은 없어요)',
   BOX_SIZE: 10,
-  AFFILIATES: ['상상인그룹', '상상인', '상상인저축은행', '상상인플러스저축은행', '상상인플러스', '상상인증권', '상상인선박기계',
+  AFFILIATES: ['상상인', '상상인저축은행', '상상인플러스저축은행', '상상인증권', '상상인선박기계', '상상인플러스', '상상인그룹',
                '시너지이노베이션', '엠아이텍', '바스노바', '메디카코리아', '뉴로바이오젠']
 };
+
+function totalBoxes_() {
+  return CONFIG.POOLS.reduce(function (s, p) { return s + p.limit; }, 0);
+}
+function poolIndex_(aff) {
+  for (var i = 0; i < CONFIG.POOLS.length; i++) if (CONFIG.POOLS[i].affs.indexOf(aff) >= 0) return i;
+  return -1;
+}
+function soldOutMsg_(pool) {
+  return pool.name + '에 배정된 수량(' + pool.limit + '박스)이 모두 소진되었어요. 혹시 본인 외에 다른 분 몫까지 함께 신청한 분이 있는지 확인해 주세요. 1인 1박스가 최대이니 중복 신청에 유의해 주세요.';
+}
+function overMsg_(pool, left) {
+  return pool.name + '의 남은 수량은 ' + left + '박스예요. 신청 수량을 줄여 주세요. 1인 1박스가 최대이니 중복 신청에 유의해 주세요.';
+}
 
 var HEADERS = [
   '신청번호', '접수시각', '계열사', '부서', '이름', '이메일', '연락처',
@@ -113,12 +140,14 @@ function stats_() {
   if (hit) return JSON.parse(hit);
 
   var used = 0, apps = 0, by = {}, comments = [], photos = 0;
+  var poolUsed = CONFIG.POOLS.map(function () { return 0; });
   rows_(sheet_(CONFIG.SHEET_NAME), HEADERS.length).forEach(function (r) {
     var status = String(r[COL[STATUS]] || '접수');
     if (status === '취소' || !r[COL['신청번호']]) return;
     var aff = String(r[COL['계열사']]);
     var q = qtyOf_(r);
     used += q; apps += 1;
+    var pi = poolIndex_(aff); if (pi >= 0) poolUsed[pi] += q;
     if (!by[aff]) by[aff] = { count: 0, boxes: 0 };
     by[aff].count += 1; by[aff].boxes += q;
     var show = String(r[COL['댓글노출(Y/N)']] || 'Y').toUpperCase() !== 'N';
@@ -136,8 +165,11 @@ function stats_() {
   });
   comments.sort(function (a, b) { return b.ts - a.ts; });
   var out = {
-    ok: true, total: CONFIG.TOTAL_BOXES, used: used, applications: apps, maxQty: CONFIG.MAX_QTY,
-    remaining: Math.max(0, CONFIG.TOTAL_BOXES - used), open: isOpen_(),
+    ok: true, total: totalBoxes_(), used: used, applications: apps, maxQty: CONFIG.MAX_QTY,
+    remaining: CONFIG.POOLS.reduce(function (s, p, i) { return s + Math.max(0, p.limit - poolUsed[i]); }, 0), open: isOpen_(),
+    pools: CONFIG.POOLS.map(function (p, i) {
+      return { name: p.name, affs: p.affs, limit: p.limit, used: poolUsed[i], remaining: Math.max(0, p.limit - poolUsed[i]) };
+    }),
     byAffiliate: by, comments: comments.slice(0, 200), photoCount: photos
   };
   cache.put('stats', JSON.stringify(out), 15);
@@ -177,19 +209,20 @@ function apply_(p) {
   if (v) return json_({ ok: false, code: 'INVALID', error: v });
 
   var sh = sheet_(CONFIG.SHEET_NAME), rows = rows_(sh, HEADERS.length);
-  var email = String(p.email).trim().toLowerCase(), used = 0, maxSeq = 0;
+  var email = String(p.email).trim().toLowerCase(), maxSeq = 0;
+  var pi = poolIndex_(p.aff), pool = CONFIG.POOLS[pi], poolUsed = 0;
   for (var i = 0; i < rows.length; i++) {
     var r = rows[i];
     var m = String(r[COL['신청번호']]).match(/(\d+)$/); if (m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10));
     if (String(r[COL[STATUS]]) === '취소') continue;
-    used += qtyOf_(r);
+    if (poolIndex_(String(r[COL['계열사']])) === pi) poolUsed += qtyOf_(r);
     if (String(r[COL['이메일']]).trim().toLowerCase() === email) {
       return json_({ ok: false, code: 'DUP', error: '이미 신청하신 이메일입니다. (신청번호 ' + r[COL['신청번호']] + ') 수정·취소는 문의처로 연락해 주세요.' });
     }
   }
-  var qty = parseInt(p.qty, 10), left = CONFIG.TOTAL_BOXES - used;
-  if (left <= 0) return json_({ ok: false, code: 'SOLD_OUT', error: '준비한 물량이 모두 소진되었습니다.' });
-  if (qty > left) return json_({ ok: false, code: 'OVER', error: '남은 물량은 ' + left + '박스예요. 신청 수량을 ' + left + '박스 이하로 줄여 주세요.' });
+  var qty = parseInt(p.qty, 10), left = pool.limit - poolUsed;
+  if (left <= 0) return json_({ ok: false, code: 'SOLD_OUT', error: soldOutMsg_(pool) });
+  if (qty > left) return json_({ ok: false, code: 'OVER', error: overMsg_(pool, left) });
 
   var id = 'JD-' + ('0000' + (maxSeq + 1)).slice(-4);
   var row = new Array(HEADERS.length).fill('');
@@ -213,6 +246,7 @@ function apply_(p) {
   return json_({ ok: true, id: id, mailSent: sendApplyMail_(p, id) });
 }
 
+/* 마감 검사는 isOpen_, 수량 검사는 apply_ 안에서 합니다 */
 function validateApply_(p) {
   var need = ['aff', 'dept', 'name', 'email', 'comment'];
   for (var i = 0; i < need.length; i++) if (p[need[i]] === undefined || String(p[need[i]]).trim() === '') return '필수 항목이 비어 있어요.';
