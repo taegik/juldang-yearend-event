@@ -263,6 +263,44 @@
     });
   }
 
+  /* ---------- 공유하기 ---------- */
+  var SHARE_TITLE = '메디카코리아가 쏜다! 주당의비결 Energy 송년회 선물';
+  var SHARE_TEXT = '메디카코리아가 쏜다! 주당의비결 Energy 송년회 선물, 1인 1박스! 선착순이니 서둘러 신청하세요 \uD83C\uDF7B';
+  var toastTimer;
+  function toast(msg) {
+    var t = $('toast'); if (!t) return;
+    t.textContent = msg; t.className = 'toast show';
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.className = 'toast'; }, 2400);
+  }
+  function shareUrl() { return location.origin + location.pathname; }
+  function copyLink() {
+    var url = shareUrl();
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? '링크를 복사했어요. 카톡이나 메신저에 붙여 넣어 주세요!' : '복사하지 못했어요. 주소창의 링크를 직접 복사해 주세요.');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { toast('링크를 복사했어요. 카톡이나 메신저에 붙여 넣어 주세요!'); }, fallback);
+    } else fallback();
+  }
+  function shareEvent() {
+    if (navigator.share) {
+      navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: shareUrl() }).catch(function (e) {
+        if (e && e.name === 'AbortError') return;
+        copyLink();
+      });
+    } else copyLink();
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('[data-share],[data-copy]') : null;
+    if (!b) return;
+    ev.preventDefault();
+    if (b.hasAttribute('data-share')) shareEvent(); else copyLink();
+  });
+
   function showDone(p, r) {
     var box = $('doneBox'); box.innerHTML = '';
     function add(tag, txt, cls) { var e = document.createElement(tag); if (cls) e.className = cls; e.textContent = txt; box.appendChild(e); return e; }
@@ -281,6 +319,12 @@
     box.appendChild(dl);
     add('p', DEMO ? '미리보기 모드라 실제 접수·메일 발송은 이루어지지 않았습니다.' : (r.mailSent === false ? '접수 확인 메일 발송에 실패했어요. 위 신청번호를 캡처해 두시고 문의처로 알려 주세요.' : p.email + ' 로 접수 확인 메일을 보냈어요. 보이지 않으면 스팸함을 확인해 주세요.'), 'mini');
     var a = add('a', '내 댓글 보러 가기', 'cta'); a.href = '#wall'; a.style.marginTop = '14px';
+    add('p', '동료도 함께 신청할 수 있게 공유해 주세요. 선착순이에요!', 'mini share-ask');
+    var sr = document.createElement('div'); sr.className = 'share-row';
+    [['동료에게 공유하기', 'data-share', ''], ['링크 복사', 'data-copy', ' ghost']].forEach(function (x) {
+      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'share-btn' + x[2]; bt.setAttribute(x[1], ''); bt.textContent = x[0]; sr.appendChild(bt);
+    });
+    box.appendChild(sr);
     $('applyForm').hidden = true; box.hidden = false;
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     refresh();
