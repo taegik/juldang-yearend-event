@@ -262,3 +262,4 @@ legend { font-weight: 900; font-size: 16px; margin-bottom: 8px; padding: 0; colo
 .card.light .form-warn { color: #4a1d1a; }
 .card.light .form-error { color: #b3261e; }
 .card.light .mini { color: #4a4d68; }
+@media (min-width: 700px) { .aff-list li { grid-template-columns: 15em 1fr 6.4em; } }
