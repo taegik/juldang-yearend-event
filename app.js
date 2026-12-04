@@ -317,7 +317,7 @@
       var dd = document.createElement('dd'); dd.textContent = kv[1]; dl.appendChild(dt); dl.appendChild(dd);
     });
     box.appendChild(dl);
-    add('p', DEMO ? '미리보기 모드라 실제 접수·메일 발송은 이루어지지 않았습니다.' : (r.mailSent === false ? '접수 확인 메일 발송에 실패했어요. 위 신청번호를 캡처해 두시고 문의처로 알려 주세요.' : p.email + ' 로 접수 확인 메일을 보냈어요. 보이지 않으면 스팸함을 확인해 주세요.'), 'mini');
+    add('p', DEMO ? '미리보기 모드라 실제 접수·메일 발송은 이루어지지 않았습니다.' : (r.mailSent === false ? '접수 확인 메일 발송에 실패했어요. 위 신청번호를 캡처해 두시고 소속 계열사 경영지원팀에 알려 주세요.' : p.email + ' 로 접수 확인 메일을 보냈어요. 보이지 않으면 스팸함을 확인해 주세요.'), 'mini');
     var a = add('a', '내 댓글 보러 가기', 'cta'); a.href = '#wall'; a.style.marginTop = '14px';
     add('p', '동료도 함께 신청할 수 있게 공유해 주세요. 선착순이에요!', 'mini share-ask');
     var sr = document.createElement('div'); sr.className = 'share-row';
@@ -395,7 +395,6 @@
     $('chipPeriod').textContent = '신청 ' + (C.periodText || '');
     if (C.distributeText) $('distText').innerHTML = C.distributeText.replace(' ~ ', ' ~<br>');
     $('faqDelivery').textContent = C.deliveryText || '';
-    $('contactText').textContent = C.contactText || '';
     $('winnersText').textContent = C.photoWinners || 20;
     $('demoBanner').hidden = !DEMO;
     var chips = $('affChips');
