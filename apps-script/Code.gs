@@ -36,7 +36,6 @@ var CONFIG = {
   PHOTO_MAX_BYTES: 3 * 1024 * 1024,              // 사진 1장 최대 용량(웹페이지에서 자동으로 줄여서 보냄)
   MAIL_SENDER_NAME: '메디카코리아 주당의비결 이벤트',
   EVENT_TITLE: '메디카코리아가 쏜다! 주당의비결 Energy 송년회 선물',
-  CONTACT_TEXT: '문의: PR팀 김태기 과장',
   DISTRIBUTE_TEXT: '12/16(수) ~ 12/18(금)',
   DELIVERY_TEXT: '각 계열사 경영지원팀 앞으로 일괄 발송되며, 12/16(수)~12/18(금)에 소속 회사 경영지원팀에서 배부합니다. (개별 배송은 없어요)',
   BOX_SIZE: 10,
@@ -217,7 +216,7 @@ function apply_(p) {
     if (String(r[COL[STATUS]]) === '취소') continue;
     if (poolIndex_(String(r[COL['계열사']])) === pi) poolUsed += qtyOf_(r);
     if (String(r[COL['이메일']]).trim().toLowerCase() === email) {
-      return json_({ ok: false, code: 'DUP', error: '이미 신청하신 이메일입니다. (신청번호 ' + r[COL['신청번호']] + ') 수정·취소는 문의처로 연락해 주세요.' });
+      return json_({ ok: false, code: 'DUP', error: '이미 신청하신 이메일입니다. (신청번호 ' + r[COL['신청번호']] + ') 수정·취소는 소속 계열사 경영지원팀에 문의해 주세요.' });
     }
   }
   var qty = parseInt(p.qty, 10), left = pool.limit - poolUsed;
@@ -331,7 +330,7 @@ function mailHtml_(title, intro, rows, foot) {
     '<h2 style="margin:0 0 8px">' + esc_(title) + '</h2><p>' + intro + '</p>' +
     '<table style="border-collapse:collapse;width:100%;font-size:14px">' + tr + '</table>' +
     '<p style="font-size:13px;background:#fff6dc;border-left:4px solid #ff5a4f;padding:8px 12px"><b>[도전]</b> 완성보다 속도, 성공보다 시도! 먼저 신청해 주셔서 감사합니다.</p>' +
-    '<p style="font-size:13px">' + foot + '<br>' + esc_(CONFIG.CONTACT_TEXT) + '</p>' +
+    '<p style="font-size:13px">' + foot + '</p>' +
     '<p style="font-size:12px;color:#7a84a8">건전한 송년 문화, 메디카코리아가 함께합니다. 과도한 음주는 건강을 해칩니다.</p></div>';
 }
 
